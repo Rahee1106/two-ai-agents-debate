@@ -1,0 +1,5 @@
+ollama
+gradio>=6
+datasets
+pandas
+matplotlib
