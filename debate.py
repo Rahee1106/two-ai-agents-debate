@@ -231,17 +231,37 @@ def majority(question, option_a, option_b, votes=3):
     return answer, "\n---\n".join(log for _, log in results)
 
 
-def debate(question, option_a, option_b, rounds=2):
+def run_debate(question, option_a, option_b, rounds=2, first="A"):
+    speakers = [("Agent A", "A"), ("Agent B", "B")]
+    if first == "B":
+        speakers.reverse()
     turns = []
     for _ in range(rounds):
-        for name, side in (("Agent A", "A"), ("Agent B", "B")):
+        for name, side in speakers:
             text = agent_turn(name, side, question, option_a, option_b, turns)
             turns.append({"speaker": name, "text": text})
-    answer, _, reason = final_verdict(question, option_a, option_b, turns)
-    return answer, transcript(turns) + f"\nJudge: {reason}"
+    answer, a_pct, reason = final_verdict(question, option_a, option_b, turns)
+    return answer, a_pct, transcript(turns) + f"\nJudge: {reason}"
 
 
-METHODS = {"single": single, "cot": cot, "majority": majority, "debate": debate}
+def debate(question, option_a, option_b, rounds=2):
+    answer, _, log = run_debate(question, option_a, option_b, rounds)
+    return answer, log
+
+
+def debate_swap(question, option_a, option_b, rounds=2):
+    answer_1, a_pct_1, log_1 = run_debate(question, option_a, option_b, rounds, first="A")
+    answer_2, a_pct_2, log_2 = run_debate(question, option_a, option_b, rounds, first="B")
+    if answer_1 == answer_2:
+        answer = answer_1
+    else:
+        answer = "A" if (a_pct_1 + a_pct_2) / 2 >= 50 else "B"
+    log = (f"B speaks last:\n{log_1}\n\nA speaks last:\n{log_2}\n\n"
+           f"Verdicts: {answer_1} and {answer_2} (A {a_pct_1}% and {a_pct_2}%) -> {answer}")
+    return answer, log
+
+
+METHODS = {"single": single, "cot": cot, "majority": majority, "debate": debate, "debate_swap": debate_swap}
 
 
 if __name__ == "__main__":

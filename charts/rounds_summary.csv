@@ -1,4 +1,4 @@
-,questions,accuracy,seconds,calls
-"Debate, 1 round",100,73.0,10.1,4.0
-"Debate, 2 rounds",100,67.0,14.8,6.0
-"Debate, 3 rounds",100,65.0,16.2,8.0
+,questions,accuracy,seconds,calls,picked_A
+"Debate, 1 round",100,73.0,10.1,4.0,43.0
+"Debate, 2 rounds",100,67.0,14.8,6.0,33.0
+"Debate, 3 rounds",100,65.0,16.2,8.0,33.0
